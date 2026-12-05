@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nossos 3 meses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Nunito:wght@400;600;800&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: terno, íntimo, um presente feito à mão
+   IDEA: um álbum de recortes / carta de amor que se abre aos poucos
+   PICTURE: polaroids desenhadas com um pôr do sol, coração e envelope de verdade
+   COLOUR and TYPE: rosa-blush dominante, vinho de apoio, vermelho-coral de destaque; Playfair itálico + Nunito + Caveat manuscrito
+   LAYOUT: portão com senha, capa cheia, depois faixas alternando blush e vinho até o rodapé */
+:root{color-scheme:light dark;--bg:light-dark(#fbe4e9,#2a0a18);--ink:light-dark(#4a0d27,#fbe4e9);--wine:light-dark(#6b1238,#4a0f2a);--on-wine:#fde9ee;--acc:#e8335a;--card:light-dark(#fff,#3b1226);--soft:light-dark(#f4c9d3,#5a1d38);--mute:light-dark(#8a4a62,#d9a9b9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(30px,5vw,44px)}h2 i{font-weight:500}
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}.wrap{max-width:1140px;margin:0 auto}
+.wine{background:var(--wine);color:var(--on-wine)}
+.hand{font-family:Caveat,cursive;font-size:24px}
+.lead{max-width:60ch;color:var(--mute)}.wine .lead{color:#f2bfcd}
+button,input{font:inherit}
+.btn{min-height:48px;padding:10px 24px;border:0;border-radius:999px;background:var(--acc);color:#fff;font-weight:800;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ===== PORTÃO COM SENHA ===== -->
+<style>
+#gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:var(--wine);color:var(--on-wine);transition:opacity .8s}
+#gate.out{opacity:0;pointer-events:none}
+.lock{width:min(420px,100%);text-align:center}
+.lock svg{width:110px;height:110px;margin-bottom:12px}
+.lock h1{font-size:clamp(28px,6vw,38px)}
+.lock form{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.lock input{color-scheme:dark;min-height:48px;width:200px;padding:8px 16px;border-radius:999px;border:2px solid #f2bfcd;background:transparent;color:#fff;font-size:18px;text-align:center}
+.lock input::placeholder{color:#e7a9bb}
+#gmsg{min-height:1.6em;margin-top:12px;color:#ffc2d0}
+.shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+</style>
+<div id="gate">
+  <div class="lock">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 86C20 66 8 48 8 32 8 18 19 9 31 9c8 0 15 4 19 11 4-7 11-11 19-11 12 0 23 9 23 23 0 16-12 34-42 54z" fill="#e8335a"/><path d="M27 20c-6 2-10 8-9 15" stroke="#ff9fb5" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+    <h1>Esse cantinho é só seu</h1>
+    <p id="gq">Para entrar: em que dia começamos a namorar?</p>
+    <form id="gform">
+      <input id="gin" type="date" required aria-label="Data em que começamos a namorar">
+      <button class="btn">Entrar</button>
+    </form>
+    <div id="gmsg" aria-live="polite"></div>
+  </div>
+</div>
+
+<!-- ===== CAPA ===== -->
+<style>
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,60px);padding:clamp(40px,6vw,80px) max(5vw,16px);overflow:hidden}
+.hero h1{font-size:clamp(44px,8vw,84px);margin-bottom:.15em}
+.hero h1 em{color:var(--acc);font-style:italic;font-weight:500}
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:22px 0;max-width:460px}
+.count div{background:var(--card);border-radius:16px;padding:12px 4px;text-align:center;box-shadow:0 6px 18px #6b123818}
+.count b{display:block;font:600 clamp(26px,5vw,40px)/1 "Playfair Display",serif;color:var(--acc);font-variant-numeric:tabular-nums}
+.count small{font-size:13px;color:var(--mute)}
+.art{position:relative;height:min(70vh,560px)}
+.art svg{width:100%;height:100%;overflow:visible}
+.fall{position:absolute;inset:0;pointer-events:none}
+.fall span{position:absolute;top:-30px;width:16px;height:16px;background:var(--acc);opacity:.35;transform:rotate(45deg);animation:drop linear infinite}
+.fall span::before,.fall span::after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:inherit}
+.fall span::before{left:-8px}.fall span::after{top:-8px}
+@keyframes drop{to{transform:translateY(110vh) rotate(45deg)}}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.nav a{padding:8px 14px;border-radius:999px;background:var(--soft);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;min-height:auto;padding-top:48px}.art{height:340px;order:-1}}
+</style>
+<header class="hero">
+  <div class="fall" id="fall" aria-hidden="true"></div>
+  <div>
+    <p class="hand" id="heyName">Para Luana, com todo o meu carinho</p>
+    <h1>Três meses de <em>nós</em></h1>
+    <p class="lead">Parece pouco no calendário, mas já cabe tanta coisa. Estamos juntos há:</p>
+    <div class="count" aria-live="off">
+      <div><b id="cd">0</b><small>dias</small></div>
+      <div><b id="ch">0</b><small>horas</small></div>
+      <div><b id="cm">0</b><small>minutos</small></div>
+      <div><b id="cs">0</b><small>segundos</small></div>
+    </div>
+    <nav class="nav" aria-label="Seções">
+      <a href="#historia">Nossa história</a><a href="#fotos">Fotos</a><a href="#carta">Carta</a><a href="#cupons">Cupons</a><a href="#futuro">Futuro</a>
+    </nav>
+  </div>
+  <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 400 440">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8fa8"/><stop offset=".6" stop-color="#ffc28a"/><stop offset="1" stop-color="#ffe0b8"/></linearGradient>
+        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b84d78"/><stop offset="1" stop-color="#6b1238"/></linearGradient>
+        <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#6b1238" flood-opacity=".25"/></filter>
+      </defs>
+      <g transform="rotate(-9 150 220)" filter="url(#sh)">
+        <rect x="40" y="70" width="220" height="260" rx="6" fill="#fff"/>
+        <rect x="54" y="84" width="192" height="192" fill="#f4c9d3"/>
+        <image href="fotos/anela.jpg" x="54" y="84" width="192" height="192" preserveAspectRatio="xMidYMid slice"/>
+        <text x="150" y="312" text-anchor="middle" font-family="Caveat,cursive" font-size="24" fill="#6b1238">o dia do sim</text>
+      </g>
+      <g transform="rotate(7 260 230)" filter="url(#sh)">
+        <rect x="150" y="110" width="230" height="272" rx="6" fill="#fff"/>
+        <rect x="164" y="124" width="202" height="202" fill="url(#sky)"/>
+        <image href="fotos/natal.jpg" x="164" y="124" width="202" height="202" preserveAspectRatio="xMidYMid slice"/>
+        <text x="265" y="362" text-anchor="middle" font-family="Caveat,cursive" font-size="24" fill="#6b1238">nós dois</text>
+      </g>
+      <g transform="translate(300 60) rotate(14)"><path d="M0 34C-16 23-24 14-24 5c0-8 6-13 12-13 5 0 9 3 12 7 3-4 7-7 12-7 6 0 12 5 12 13 0 9-8 18-24 29z" fill="#e8335a"/></g>
+      <rect x="120" y="58" width="80" height="24" rx="3" fill="#f7b3c3" opacity=".85" transform="rotate(-14 160 70)"/>
+    </svg>
+  </div>
+</header>
+
+<!-- ===== MÚSICA ===== -->
+<style>
+.music{display:flex;align-items:center;gap:clamp(16px,4vw,40px);flex-wrap:wrap}
+.vinyl{width:120px;height:120px;flex:none;animation:spin 6s linear infinite;animation-play-state:paused}
+.music.on .vinyl{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+.music h2{margin:0}.music p{margin:.2em 0 .8em}
+.music a.btn{display:inline-flex;align-items:center;text-decoration:none}
+</style>
+<section class="band wine">
+  <div class="wrap music" id="music">
+    <svg class="vinyl" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#1c0510"/><circle cx="50" cy="50" r="38" fill="none" stroke="#3a1226" stroke-width="2"/><circle cx="50" cy="50" r="28" fill="none" stroke="#3a1226" stroke-width="2"/><circle cx="50" cy="50" r="17" fill="#e8335a"/><circle cx="50" cy="50" r="3" fill="#fde9ee"/><path d="M20 30a36 36 0 0 1 14-14" stroke="#ffffff30" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+    <div>
+      <p class="hand" style="margin:0;color:#f2bfcd">uma música que você ama</p>
+      <h2 id="songName">Nossa música</h2>
+      <p id="songWhy" class="lead">Toca e me lembro de você no mesmo segundo.</p>
+      <p id="songBy" style="margin:-.4em 0 .6em;font-weight:700;color:#f2bfcd"></p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" id="songLink" href="#" target="_blank" rel="noopener">Ouvir no Spotify</a><a class="btn" id="songYt" href="#" target="_blank" rel="noopener" style="background:transparent;border:2px solid #f2bfcd">Ouvir no YouTube</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LINHA DO TEMPO ===== -->
+<style>
+.tl{position:relative;margin-top:36px;display:grid;gap:28px;padding-left:34px}
+.tl::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:3px;border-radius:3px;background:var(--soft)}
+.ev{position:relative;background:var(--card);border-radius:18px;padding:18px 20px;box-shadow:0 8px 22px #6b123814}
+.ev::before{content:"";position:absolute;left:-31px;top:22px;width:17px;height:17px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 5px var(--bg)}
+.ev time{font-weight:800;color:var(--acc);font-size:15px;white-space:nowrap}
+.ev h3{font:600 22px/1.2 "Playfair Display",serif;margin:2px 0 6px}
+.ev p{margin:0;color:var(--mute)}
+@media(min-width:820px){.tl{padding-left:0;grid-template-columns:1fr 1fr;column-gap:70px}.tl::before{left:50%;margin-left:-1.5px}
+.ev:nth-child(odd){grid-column:1}.ev:nth-child(even){grid-column:2;margin-top:70px}
+.ev:nth-child(odd)::before{left:auto;right:-44px}.ev:nth-child(even)::before{left:-44px}}
+</style>
+<section class="band" id="historia">
+  <div class="wrap">
+    <h2>A nossa <i>história</i></h2>
+    <p class="lead">Os capítulos que eu leio e releio na cabeça.</p>
+    <div class="tl" id="tl"></div>
+  </div>
+</section>
+
+<!-- ===== BALEIA ===== -->
+<style>
+.sea{position:relative;overflow:hidden;background:linear-gradient(#bfe3f2,#7cc3e0);color:#123a52;text-align:center;padding:clamp(36px,5vw,60px) 16px 120px}
+:root[data-theme=dark] .sea{background:linear-gradient(#123a52,#0b2638);color:#d7f0fb}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .sea{background:linear-gradient(#123a52,#0b2638);color:#d7f0fb}}
+.sea h2{font-size:clamp(26px,4vw,36px)}
+.sea p{max-width:52ch;margin:0 auto}
+.swim{position:absolute;bottom:18px;left:0;width:150px;animation:swim 14s ease-in-out infinite alternate}
+.swim button{all:unset;cursor:pointer;display:block;width:150px;animation:bob 2.4s ease-in-out infinite}
+.swim button:focus-visible{outline:3px solid #e8335a;outline-offset:4px;border-radius:12px}
+.swim svg{width:100%;transform:scaleX(var(--f,1));transition:transform .4s}
+@keyframes swim{0%{transform:translateX(4vw)}100%{transform:translateX(calc(100vw - 190px))}}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-3deg)}}
+.bub{position:absolute;bottom:150px;left:50%;transform:translateX(-50%);width:min(360px,88vw);background:#fff;color:#123a52;border-radius:18px;padding:14px 18px;font:500 22px/1.25 Caveat,cursive;box-shadow:0 10px 26px #0003;opacity:0;pointer-events:none;transition:opacity .3s}
+.bub.on{opacity:1}
+.wave{position:absolute;left:0;right:0;bottom:0;height:50px;background:radial-gradient(circle at 25px -10px,transparent 30px,#5aafd3 31px) 0 0/50px 50px repeat-x;opacity:.6}
+</style>
+<section class="sea" aria-label="A baleia">
+  <p class="hand" style="margin:0">psiu, alguém quer falar com você</p>
+  <h2>Lembra de mim?</h2>
+  <p>Toca na baleia aí embaixo.</p>
+  <div class="bub" id="bub" aria-live="polite"></div>
+  <div class="swim" id="swim"><button id="whale" aria-label="Tocar na baleia">
+    <svg viewBox="0 0 160 100" aria-hidden="true"><path d="M150 30c-8 2-14 8-16 16-6-10-12-14-18-14 6 6 8 12 8 18C118 70 96 86 66 86 30 86 8 70 8 52 8 32 30 18 62 18c30 0 50 12 62 24 4-8 14-14 26-12z" fill="#3f7fb0"/><path d="M14 58c8 16 28 24 52 24 20 0 36-6 46-16-22 6-62 6-98-8z" fill="#cfe9f5"/><circle cx="42" cy="44" r="5" fill="#0d2b40"/><circle cx="43.5" cy="42.5" r="1.6" fill="#fff"/><path d="M30 56q8 6 18 2" stroke="#0d2b40" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="24" cy="52" r="4" fill="#f7a6bb" opacity=".8"/><path d="M58 18c-2-10 2-16 6-16M58 18c4-8 10-10 14-8" stroke="#9fd3ea" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+  </button></div>
+  <div class="wave" aria-hidden="true"></div>
+</section>
+
+<!-- ===== GALERIA ===== -->
+<style>
+.gal{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 4px 30px;scrollbar-width:thin}
+.pol{flex:0 0 min(260px,74vw);scroll-snap-align:center;background:#fff;padding:12px 12px 6px;border-radius:4px;box-shadow:0 12px 28px #00000030;transform:rotate(var(--r));transition:transform .25s}
+.pol:hover{transform:rotate(0) scale(1.03)}
+.pol svg,.pol img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:2px}
+.pol p{font:500 23px/1.2 Caveat,cursive;color:#4a0d27;text-align:center;margin:10px 0 6px}
+.galbar{display:flex;gap:10px;justify-content:flex-end}
+.round{width:48px;height:48px;border-radius:50%;border:2px solid #f2bfcd;background:transparent;color:#fff;font-size:22px;cursor:pointer}
+</style>
+<section class="band wine" id="fotos">
+  <div class="wrap">
+    <h2>Momentos <i>guardados</i></h2>
+    <p class="lead">Cada foto é um dia que eu queria viver de novo.</p>
+    <div class="gal" id="gal" tabindex="0" aria-label="Galeria de fotos"></div>
+    <div class="galbar"><button class="round" id="gprev" aria-label="Foto anterior">‹</button><button class="round" id="gnext" aria-label="Próxima foto">›</button></div>
+  </div>
+</section>
+
+<!-- ===== MOTIVOS ===== -->
+<style>
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,5vw,60px);align-items:center}
+.reason{position:relative;background:var(--card);border-radius:24px;padding:clamp(28px,5vw,48px);min-height:220px;display:grid;place-items:center;text-align:center;box-shadow:0 14px 34px #6b12381f}
+.reason q{font:italic 500 clamp(22px,3.4vw,30px)/1.3 "Playfair Display",serif;quotes:none}
+.reason .n{position:absolute;top:14px;left:20px;font-weight:800;color:var(--acc);font-size:14px}
+.pop{animation:pop .45s}@keyframes pop{0%{transform:scale(.94);opacity:.3}}
+@media(max-width:700px){.why{grid-template-columns:1fr}}
+</style>
+<section class="band">
+  <div class="wrap why">
+    <div>
+      <h2>Motivos pelos quais amo <i>ter sua companhia</i></h2>
+      <p class="lead">A lista não tem fim, mas aqui vão alguns. Clica para ver o próximo.</p>
+      <button class="btn" id="whyBtn">Me conta mais um</button>
+    </div>
+    <div class="reason"><span class="n" id="whyN"></span><q id="whyQ">Clica no botão e descobre.</q></div>
+  </div>
+</section>
+
+<!-- ===== CARTA ===== -->
+<style>
+.env{position:relative;width:min(520px,100%);margin:30px auto 0;aspect-ratio:3/2;cursor:pointer;border:0;padding:0;background:none;display:block}
+.env svg{width:100%;height:100%;overflow:visible}
+.flap{transform-origin:50% 0;transition:transform .7s}
+.env.open .flap{transform:scaleY(-1)}
+.env .tap{position:absolute;bottom:-34px;left:0;right:0;text-align:center;color:#f2bfcd;font-weight:600}
+.letter{display:none;max-width:640px;margin:30px auto 0;background:#fffaf7;color:#4a0d27;border-radius:6px;padding:clamp(24px,5vw,44px);box-shadow:0 18px 40px #00000040;background-image:repeating-linear-gradient(transparent 0 33px,#f4c9d380 33px 34px)}
+.letter.show{display:block}
+.letter p{font:500 clamp(22px,3vw,26px)/34px Caveat,cursive;margin:0;white-space:pre-wrap;min-height:6em}
+.caret{display:inline-block;width:2px;height:1em;background:#e8335a;vertical-align:-3px;animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+.skip{display:block;margin:16px auto 0;background:none;border:0;color:#f2bfcd;text-decoration:underline;cursor:pointer;min-height:44px}
+</style>
+<section class="band wine" id="carta">
+  <div class="wrap" style="text-align:center">
+    <h2>Uma carta <i>pra você</i></h2>
+    <p class="lead" style="margin:0 auto">Tem um envelope aqui com o seu nome.</p>
+    <button class="env" id="env" aria-label="Abrir o envelope">
+      <svg viewBox="0 0 300 200" aria-hidden="true">
+        <rect x="0" y="0" width="300" height="200" rx="8" fill="#f7cfd8"/>
+        <path d="M0 200 150 100 300 200z" fill="#f2bccb"/>
+        <path d="M0 0 150 120 300 0" fill="none" stroke="#e5a3b6" stroke-width="2"/>
+        <path class="flap" d="M0 0h300L150 115z" fill="#fbdde4" stroke="#e5a3b6" stroke-width="2"/>
+        <circle cx="150" cy="108" r="20" fill="#e8335a"/>
+        <path d="M150 119c-8-5-12-10-12-14 0-4 3-6 6-6 3 0 5 2 6 3 1-1 3-3 6-3 3 0 6 2 6 6 0 4-4 9-12 14z" fill="#fde9ee"/>
+      </svg>
+      <span class="tap">toque para abrir</span>
+    </button>
+    <div class="letter" id="letter" style="text-align:left"><p id="ltxt"></p></div>
+    <button class="skip" id="skip" hidden>Mostrar a carta inteira</button>
+  </div>
+</section>
+
+<!-- ===== CUPONS ===== -->
+<style>
+.cps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:18px;margin-top:30px}
+.cp{position:relative;background:#fde9ee;color:#4a0d27;border-radius:16px;padding:22px 22px 18px;border:2px dashed #e8335a;display:flex;flex-direction:column;gap:6px}
+.cp::before,.cp::after{content:"";position:absolute;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:var(--wine)}
+.cp::before{left:-12px}.cp::after{right:-12px}
+.cp small{font-weight:800;color:#e8335a;font-size:13px}
+.cp h3{font:600 22px/1.2 "Playfair Display",serif;margin:0}
+.cp p{margin:0 0 10px;color:#8a4a62;font-size:15px}
+.cp .btn{align-self:flex-start;min-height:44px;padding:8px 20px;font-size:15px}
+.cp.used{opacity:.6}.cp.used .btn{background:#8a4a62}
+.stamp{position:absolute;right:16px;top:14px;transform:rotate(12deg);border:3px solid #e8335a;color:#e8335a;font-weight:800;padding:2px 10px;border-radius:6px;font-size:14px}
+</style>
+<section class="band wine" id="cupons">
+  <div class="wrap">
+    <h2>Vales <i>de carinho</i></h2>
+    <p class="lead">Válidos para sempre e sem letras miúdas. É só resgatar e me mostrar.</p>
+    <div class="cps" id="cps"></div>
+  </div>
+</section>
+
+<!-- ===== FUTURO ===== -->
+<style>
+.fut{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:12px;margin-top:28px;list-style:none;padding:0}
+.fut label{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:16px;padding:14px 18px;min-height:60px;cursor:pointer;box-shadow:0 6px 16px #6b123812;font-weight:600}
+.fut input{appearance:none;flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--acc);display:grid;place-items:center;cursor:pointer;margin:0}
+.fut input:checked{background:var(--acc)}.fut input:checked::after{content:"";width:8px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.fut input:checked+span{text-decoration:line-through;color:var(--mute)}
+.futc{margin-top:14px;font-weight:700;color:var(--acc)}
+</style>
+<section class="band" id="futuro">
+  <div class="wrap">
+    <h2>O que ainda <i>vamos viver</i></h2>
+    <p class="lead">Nossa lista de planos. Quando a gente fizer, é só marcar.</p>
+    <ul class="fut" id="fut"></ul>
+    <p class="futc" id="futc"></p>
+  </div>
+</section>
+
+<!-- ===== RODAPÉ ===== -->
+<style>
+footer{text-align:center}
+footer h2{font-size:clamp(32px,6vw,56px)}
+footer .note{font-size:13px;color:#e7a9bb;margin-top:30px}
+</style>
+<footer class="band wine">
+  <p class="hand" style="margin:0;color:#f2bfcd">e isso é só o começo</p>
+  <h2 id="foot">Feliz 3 meses, Luana</h2>
+  <p class="lead" style="margin:0 auto" id="footSign">Com carinho, André</p>
+  <p class="hand" style="margin:18px 0 0;color:#f2bfcd">P.S.: já tô com saudade.</p>
+</footer>
+
+<script>
+{
+/* ======================== CONFIG — personalize aqui ======================== */
+const CONFIG={
+  ela:"Luana", ele:"André",
+  inicio:[2026,9,4,21],              // ano, mês, dia e hora em que começaram a namorar
+  musica:{nome:"A Thousand Years", artista:"Christina Perri", porque:"Você achava estranho eu não colocar música no carro. Então essa vai ser a primeira da nossa playlist: a música que você ama.", link:"https://open.spotify.com/search/A%20Thousand%20Years%20Christina%20Perri", yt:"https://www.youtube.com/results?search_query=A+Thousand+Years+Christina+Perri"},
+  historia:[
+    {d:"Antes de tudo",t:"A única que parou para ajudar",x:"Num culto de jovens, minha mãe estava na decoração. Muita gente passou por ela, mas só você parou e ofereceu ajuda. Você conquistou ela antes mesmo de me conquistar."},
+    {d:"Antes do primeiro encontro",t:"A carona pelo retrovisor",x:"Minha mãe armou tudo pra gente se conhecer. Você mal me viu, eu só te enxerguei pelo retrovisor e não consegui dizer nada. Mas alguma coisa ficou."},
+    {d:"31 jul",t:"O convite de última hora",x:"Uma sexta-feira. Te mandei mensagem à tarde chamando pra sair naquela mesma noite, e você topou. Fomos ao Casarão de Minas, e foi ali que tudo começou de verdade."},
+    {d:"29 ago",t:"Rumo a Ibirité, sem endereço",x:"Você ia trabalhar num cerimonial de casamento em Ibirité e eu decidi te buscar. Não sabia o endereço, mas peguei a estrada mesmo assim. No meio do caminho te mandei mensagem e você me disse onde era."},
+    {d:"04 set",t:"O pedido no Anela",x:"Pouco mais de um mês depois do primeiro encontro, no restaurante Anela, em Belo Horizonte, eu te pedi em namoro. E você disse sim."},
+    {d:"05 set",t:"Você conheceu a minha família",x:"Logo no dia seguinte ao pedido, numa festa de aniversário toda cor-de-rosa. Você chegou e já ficou à vontade, como se sempre tivesse feito parte."},
+    {d:"04 dez",t:"Três meses",x:"Três meses desde aquele sim no Anela. De lá pra cá, cada dia ao seu lado só confirmou a minha escolha. E eu continuo escolhendo você, todo dia."}
+  ],
+  fotos:[
+    {leg:"Anela, o dia do sim",img:"fotos/anela.jpg"},
+    {leg:"conhecendo a família",img:"fotos/familia.jpg"},
+    {leg:"nós dois e as luzes",img:"fotos/natal.jpg"}
+  ],
+  motivos:[
+    "O seu cheiro. Simples assim.",
+    "Poder mexer no seu cabelo.",
+    "O seu abraço tem se tornado um dos meus lugares preferidos.",
+    "Você aceitou sair comigo no mesmo dia em que eu chamei.",
+    "Você acreditou que eu conseguiria fazer uma baleia se mexer.",
+    "Você é atleticana e mesmo assim é a minha companhia favorita. Isso diz muita coisa.",
+    "Eu vivo dizendo que estou com saudade, e não é brincadeira.",
+    "Você tem um coração que enxerga quem precisa de ajuda.",
+    "Você fez eu querer colocar música no carro.",
+    "Porque com você eu quero viver tudo o que ainda vem."
+  ],
+  carta:`Luana,
+
+Três meses passaram rápido, e mesmo assim parece que eu te conheço há muito mais tempo.
+
+Você é linda, e não só por fora. Admiro o seu coração, esse jeito de sempre enxergar quem precisa e oferecer ajuda sem ninguém pedir. É raro encontrar alguém assim.
+
+E quando eu digo que estou com saudade, pode acreditar: é verdade.
+
+Obrigado por deixar tudo mais leve. Quero viver muitas coisas ao seu lado.
+
+Feliz 3 meses.
+
+André`,
+  cupons:[
+    {t:"Um jantar especial",x:"Eu escolho o lugar, você só aparece linda."},
+    {t:"Um abraço demorado",x:"Daqueles longos, sem hora pra acabar."},
+    {t:"Cafuné ilimitado",x:"Eu mexendo no seu cabelo até você dormir."},
+    {t:"Você escolhe a música do carro",x:"A viagem inteira. Sem eu reclamar."},
+    {t:"Vale um pedido",x:"Qualquer coisa (dentro do possível, né)."}
+  ],
+  futuro:["Montar uma playlist só nossa pro carro","Ver um clássico, cada um com a sua camisa","Ver o pôr do sol juntos","Maratonar aqueles filmes duvidosos que você gosta","Viajar juntos pela primeira vez","Comemorar 1 ano"]
+};
+/* ========================================================================== */
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{const v=localStorage.getItem("3m_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("3m_"+k,JSON.stringify(v))}catch(e){}}};
+
+/* textos */
+$("heyName").textContent="Para "+CONFIG.ela+", com todo o meu carinho";
+$("foot").textContent="Feliz 3 meses, "+CONFIG.ela;
+$("footSign").textContent="Com carinho, "+CONFIG.ele;
+$("songName").textContent=CONFIG.musica.nome;$("songWhy").textContent=CONFIG.musica.porque;$("songLink").href=CONFIG.musica.link;$("songYt").href=CONFIG.musica.yt;$("songBy").textContent=CONFIG.musica.artista;
+["songLink","songYt"].forEach(id=>$(id).addEventListener("click",()=>$("music").classList.add("on")));
+
+/* portão */
+const open=()=>{$("gate").classList.add("out");setTimeout(()=>$("gate").remove(),900)};
+try{if(sessionStorage.getItem("3m_in"))open()}catch(e){}
+$("gform").addEventListener("submit",e=>{e.preventDefault();
+  const [y,m,d]=CONFIG.inicio,certa=`${y}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+  if($("gin").value===certa){try{sessionStorage.setItem("3m_in","1")}catch(e){}open()}
+  else{$("gmsg").textContent="Hmm, não foi essa. Tenta de novo!";const l=document.querySelector(".lock");l.classList.remove("shake");void l.offsetWidth;l.classList.add("shake")}
+});
+
+/* contador */
+const start=new Date(CONFIG.inicio[0],CONFIG.inicio[1]-1,CONFIG.inicio[2],CONFIG.inicio[3]||0);
+const tick=()=>{let s=Math.max(0,Math.floor((Date.now()-start)/1000));
+  $("cd").textContent=Math.floor(s/86400);s%=86400;$("ch").textContent=Math.floor(s/3600);s%=3600;$("cm").textContent=Math.floor(s/60);$("cs").textContent=s%60};
+tick();setInterval(tick,1000);
+
+/* corações caindo */
+$("fall").innerHTML=Array.from({length:12},(_,i)=>`<span style="left:${(i*8.3+Math.random()*6)%100}%;animation-duration:${9+Math.random()*9}s;animation-delay:${-Math.random()*15}s;scale:${.5+Math.random()*.8}"></span>`).join("");
+
+/* linha do tempo */
+$("tl").innerHTML=CONFIG.historia.map(e=>`<article class="ev"><time>${esc(e.d)}</time><h3>${esc(e.t)}</h3><p>${esc(e.x)}</p></article>`).join("");
+
+/* galeria — fotos desenhadas até você trocar por fotos reais */
+const hues=[[340,20],[15,40],[300,350],[200,330],[30,350],[350,10]];
+const ph=(i)=>{const [a,b]=hues[i%hues.length];return `<svg viewBox="0 0 100 100" role="img" aria-label="Foto de exemplo"><defs><linearGradient id="p${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${a} 80% 78%)"/><stop offset="1" stop-color="hsl(${b} 85% 70%)"/></linearGradient></defs><rect width="100" height="100" fill="url(#p${i})"/><circle cx="${30+i*9%40}" cy="35" r="12" fill="#fff" opacity=".6"/><path d="M0 75 Q30 ${55+i*3} 55 72 T100 68 V100 H0z" fill="#6b1238" opacity=".35"/><path d="M50 70c-9-6-13-11-13-16 0-4 3-7 7-7 3 0 5 2 6 4 1-2 3-4 6-4 4 0 7 3 7 7 0 5-4 10-13 16z" fill="#fff" opacity=".85"/></svg>`};
+$("gal").innerHTML=CONFIG.fotos.map((f,i)=>`<figure class="pol" style="--r:${[-4,3,-2,5,-3,2][i%6]}deg;margin:0">${f.img?`<img src="${esc(f.img)}" alt="${esc(f.leg)}">`:ph(i)}<p>${esc(f.leg)}</p></figure>`).join("");
+const gal=$("gal"),step=()=>gal.querySelector(".pol").offsetWidth+22;
+$("gprev").addEventListener("click",()=>gal.scrollBy({left:-step(),behavior:"smooth"}));
+$("gnext").addEventListener("click",()=>gal.scrollBy({left:step(),behavior:"smooth"}));
+gal.addEventListener("keydown",e=>{if(e.key==="ArrowRight")$("gnext").click();if(e.key==="ArrowLeft")$("gprev").click()});
+
+/* motivos */
+let wi=-1;
+$("whyBtn").addEventListener("click",()=>{wi=(wi+1)%CONFIG.motivos.length;const q=$("whyQ");q.textContent=CONFIG.motivos[wi];$("whyN").textContent=`motivo ${wi+1} de ${CONFIG.motivos.length}…`;q.classList.remove("pop");void q.offsetWidth;q.classList.add("pop")});
+
+/* carta digitando */
+let typing=null;
+const showAll=()=>{clearInterval(typing);$("ltxt").textContent=CONFIG.carta;$("skip").hidden=true};
+$("env").addEventListener("click",()=>{const env=$("env");if(env.classList.contains("open"))return;env.classList.add("open");env.querySelector(".tap").textContent="";
+  setTimeout(()=>{$("letter").classList.add("show");$("skip").hidden=false;const p=$("ltxt");let i=0;
+    if(matchMedia("(prefers-reduced-motion:reduce)").matches)return showAll();
+    typing=setInterval(()=>{i++;p.innerHTML=esc(CONFIG.carta.slice(0,i))+'<span class="caret"></span>';if(i>=CONFIG.carta.length){clearInterval(typing);$("skip").hidden=true}},38);
+    $("letter").scrollIntoView({behavior:"smooth",block:"center"})},700)});
+$("skip").addEventListener("click",showAll);
+
+/* cupons */
+const used=store.get("cupons",{});
+const renderC=()=>{$("cps").innerHTML=CONFIG.cupons.map((c,i)=>`<div class="cp${used[i]?" used":""}"><small>VALE Nº ${String(i+1).padStart(2,"0")}</small><h3>${esc(c.t)}</h3><p>${esc(c.x)}</p>${used[i]?`<span class="stamp">RESGATADO</span>`:""}<button class="btn" data-i="${i}">${used[i]?"Desfazer":"Resgatar"}</button></div>`).join("");
+  $("cps").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{const i=b.dataset.i;used[i]=!used[i];store.set("cupons",used);renderC()}))};
+renderC();
+
+/* futuro */
+const done=store.get("futuro3",{});
+const countF=()=>{const n=Object.values(done).filter(Boolean).length;$("futc").textContent=n?`${n} de ${CONFIG.futuro.length} já realizados`:"Nenhum ainda. Bora começar?"};
+$("fut").innerHTML=CONFIG.futuro.map((f,i)=>`<li><label><input type="checkbox" data-i="${i}"${done[i]?" checked":""}><span>${esc(f)}</span></label></li>`).join("");
+$("fut").querySelectorAll("input").forEach(c=>c.addEventListener("change",()=>{done[c.dataset.i]=c.checked;store.set("futuro3",done);countF()}));
+countF();
+/* baleia */
+const falas=["Oi, Luana! Sou a baleia da decoração da igreja.","Você pediu pro André me fazer mexer de verdade...","...e ele travou! Ficou olhando pra mim sem saber o que fazer.","Mas olha só: agora eu nado sozinha. Ele deu um jeito.","Ele faria qualquer coisa por você. Até uma baleia se mexer."];
+let fi=0,bt;
+$("whale").addEventListener("click",()=>{const b=$("bub");b.textContent=falas[fi];b.classList.add("on");fi=(fi+1)%falas.length;clearTimeout(bt);bt=setTimeout(()=>b.classList.remove("on"),4500)});
+const sw=$("swim");let lastX=0;
+const turn=()=>{const x=sw.getBoundingClientRect().left;if(Math.abs(x-lastX)>.3){sw.style.setProperty("--f",x<lastX?1:-1);lastX=x}requestAnimationFrame(turn)};
+requestAnimationFrame(turn);
+}
+</script>
+</body>
+</html>
