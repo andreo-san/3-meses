@@ -90,7 +90,7 @@ button,input{font:inherit}
       <div><b id="cs">0</b><small>segundos</small></div>
     </div>
     <nav class="nav" aria-label="Seções">
-      <a href="#historia">Nossa história</a><a href="#fotos">Fotos</a><a href="#carta">Carta</a><a href="#cupons">Cupons</a><a href="#futuro">Futuro</a>
+      <a href="#historia">Nossa história</a><a href="#carta">Carta</a><a href="#cupons">Cupons</a><a href="#futuro">Futuro</a><a href="#fotos">Fotos</a>
     </nav>
   </div>
   <div class="art" aria-hidden="true">
@@ -189,25 +189,6 @@ button,input{font:inherit}
   <div class="wave" aria-hidden="true"></div>
 </section>
 
-<!-- ===== GALERIA ===== -->
-<style>
-.gal{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 4px 30px;scrollbar-width:thin}
-.pol{flex:0 0 min(260px,74vw);scroll-snap-align:center;background:#fff;padding:12px 12px 6px;border-radius:4px;box-shadow:0 12px 28px #00000030;transform:rotate(var(--r));transition:transform .25s}
-.pol:hover{transform:rotate(0) scale(1.03)}
-.pol svg,.pol img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:2px}
-.pol p{font:500 23px/1.2 Caveat,cursive;color:#4a0d27;text-align:center;margin:10px 0 6px}
-.galbar{display:flex;gap:10px;justify-content:flex-end}
-.round{width:48px;height:48px;border-radius:50%;border:2px solid #f2bfcd;background:transparent;color:#fff;font-size:22px;cursor:pointer}
-</style>
-<section class="band wine" id="fotos">
-  <div class="wrap">
-    <h2>Momentos <i>guardados</i></h2>
-    <p class="lead">Cada foto é um dia que eu queria viver de novo.</p>
-    <div class="gal" id="gal" tabindex="0" aria-label="Galeria de fotos"></div>
-    <div class="galbar"><button class="round" id="gprev" aria-label="Foto anterior">‹</button><button class="round" id="gnext" aria-label="Próxima foto">›</button></div>
-  </div>
-</section>
-
 <!-- ===== MOTIVOS ===== -->
 <style>
 .why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,5vw,60px);align-items:center}
@@ -264,17 +245,17 @@ button,input{font:inherit}
 <!-- ===== CUPONS ===== -->
 <style>
 .cps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:18px;margin-top:30px}
-.cp{position:relative;background:#fde9ee;color:#4a0d27;border-radius:16px;padding:22px 22px 18px;border:2px dashed #e8335a;display:flex;flex-direction:column;gap:6px}
-.cp::before,.cp::after{content:"";position:absolute;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:var(--wine)}
+.cp{position:relative;background:var(--card);box-shadow:0 8px 20px #6b123814;color:var(--ink);border-radius:16px;padding:22px 22px 18px;border:2px dashed #e8335a;display:flex;flex-direction:column;gap:6px}
+.cp::before,.cp::after{content:"";position:absolute;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:var(--bg)}
 .cp::before{left:-12px}.cp::after{right:-12px}
 .cp small{font-weight:800;color:#e8335a;font-size:13px}
 .cp h3{font:600 22px/1.2 "Playfair Display",serif;margin:0}
-.cp p{margin:0 0 10px;color:#8a4a62;font-size:15px}
+.cp p{margin:0 0 10px;color:var(--mute);font-size:15px}
 .cp .btn{align-self:flex-start;min-height:44px;padding:8px 20px;font-size:15px}
 .cp.used{opacity:.6}.cp.used .btn{background:#8a4a62}
 .stamp{position:absolute;right:16px;top:14px;transform:rotate(12deg);border:3px solid #e8335a;color:#e8335a;font-weight:800;padding:2px 10px;border-radius:6px;font-size:14px}
 </style>
-<section class="band wine" id="cupons">
+<section class="band" id="cupons">
   <div class="wrap">
     <h2>Vales <i>de carinho</i></h2>
     <p class="lead">Válidos para sempre e sem letras miúdas. É só resgatar e me mostrar.</p>
@@ -297,6 +278,27 @@ button,input{font:inherit}
     <p class="lead">Nossa lista de planos. Quando a gente fizer, é só marcar.</p>
     <ul class="fut" id="fut"></ul>
     <p class="futc" id="futc"></p>
+  </div>
+</section>
+
+<!-- ===== GALERIA ===== -->
+<style>
+.gal{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 4px 30px;scrollbar-width:thin}
+.pol{flex:0 0 min(260px,74vw);scroll-snap-align:center;background:#fff;padding:12px 12px 6px;border-radius:4px;box-shadow:0 12px 28px #00000030;transform:rotate(var(--r));transition:transform .25s}
+.pol:hover{transform:rotate(0) scale(1.03)}
+.pol svg,.pol img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:2px}
+.pol p{font:500 23px/1.2 Caveat,cursive;color:#4a0d27;text-align:center;margin:10px 0 6px}
+.blank{display:grid!important;place-items:center;aspect-ratio:1;background:#f6e6ea;border:2px dashed #e5a3b6;border-radius:2px}
+.blank svg{width:42%;aspect-ratio:auto}
+.galbar{display:flex;gap:10px;justify-content:flex-end}
+.round{width:48px;height:48px;border-radius:50%;border:2px solid #f2bfcd;background:transparent;color:#fff;font-size:22px;cursor:pointer}
+</style>
+<section class="band wine" id="fotos">
+  <div class="wrap">
+    <h2>Fotos que <i>ainda vamos tirar</i></h2>
+    <p class="lead">Essas são só as primeiras. Os 40 filmes novos que vieram com esse presente são para isso: registrar tudo o que ainda vem pela frente, juntos.</p>
+    <div class="gal" id="gal" tabindex="0" aria-label="Galeria de fotos"></div>
+    <div class="galbar"><button class="round" id="gprev" aria-label="Foto anterior">‹</button><button class="round" id="gnext" aria-label="Próxima foto">›</button></div>
   </div>
 </section>
 
@@ -332,7 +334,8 @@ const CONFIG={
   fotos:[
     {leg:"Anela, o dia do sim",img:"fotos/anela.jpg"},
     {leg:"conhecendo a família",img:"fotos/familia.jpg"},
-    {leg:"nós dois e as luzes",img:"fotos/natal.jpg"}
+    {leg:"nós dois e as luzes",img:"fotos/natal.jpg"},
+    {leg:"o pôr do sol juntos",vazio:true}
   ],
   motivos:[
     "O seu cheiro. Simples assim.",
@@ -405,7 +408,7 @@ $("tl").innerHTML=CONFIG.historia.map(e=>`<article class="ev"><time>${esc(e.d)}<
 /* galeria — fotos desenhadas até você trocar por fotos reais */
 const hues=[[340,20],[15,40],[300,350],[200,330],[30,350],[350,10]];
 const ph=(i)=>{const [a,b]=hues[i%hues.length];return `<svg viewBox="0 0 100 100" role="img" aria-label="Foto de exemplo"><defs><linearGradient id="p${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${a} 80% 78%)"/><stop offset="1" stop-color="hsl(${b} 85% 70%)"/></linearGradient></defs><rect width="100" height="100" fill="url(#p${i})"/><circle cx="${30+i*9%40}" cy="35" r="12" fill="#fff" opacity=".6"/><path d="M0 75 Q30 ${55+i*3} 55 72 T100 68 V100 H0z" fill="#6b1238" opacity=".35"/><path d="M50 70c-9-6-13-11-13-16 0-4 3-7 7-7 3 0 5 2 6 4 1-2 3-4 6-4 4 0 7 3 7 7 0 5-4 10-13 16z" fill="#fff" opacity=".85"/></svg>`};
-$("gal").innerHTML=CONFIG.fotos.map((f,i)=>`<figure class="pol" style="--r:${[-4,3,-2,5,-3,2][i%6]}deg;margin:0">${f.img?`<img src="${esc(f.img)}" alt="${esc(f.leg)}">`:ph(i)}<p>${esc(f.leg)}</p></figure>`).join("");
+$("gal").innerHTML=CONFIG.fotos.map((f,i)=>`<figure class="pol" style="--r:${[-4,3,-2,5,-3,2][i%6]}deg;margin:0">${f.vazio?`<div class="blank" role="img" aria-label="Foto ainda por tirar"><svg viewBox="0 0 48 40" aria-hidden="true"><rect x="2" y="8" width="44" height="30" rx="6" fill="none" stroke="#e8335a" stroke-width="3"/><path d="M16 8l4-6h8l4 6" fill="none" stroke="#e8335a" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="23" r="8" fill="none" stroke="#e8335a" stroke-width="3"/></svg></div>`:f.img?`<img src="${esc(f.img)}" alt="${esc(f.leg)}">`:ph(i)}<p>${esc(f.leg)}</p></figure>`).join("");
 const gal=$("gal"),step=()=>gal.querySelector(".pol").offsetWidth+22;
 $("gprev").addEventListener("click",()=>gal.scrollBy({left:-step(),behavior:"smooth"}));
 $("gnext").addEventListener("click",()=>gal.scrollBy({left:step(),behavior:"smooth"}));
